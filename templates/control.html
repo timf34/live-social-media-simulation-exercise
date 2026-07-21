@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Control Room / Signal{% endblock %}
+{% block bodyclass %}control-page{% endblock %}
+{% block content %}
+<div class="control-layout">
+  <header class="control-header">
+    <div class="logo">
+      <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="7" fill="#1d9bf0"/><path d="M9 22 L16 8 L23 22 L16 17 Z" fill="white"/></svg>
+      <span class="logo-word">Signal <span class="control-word">Control Room</span></span>
+    </div>
+    <div class="header-status">
+      <span id="llm-badge" class="badge {{ 'badge-warn' if mock else 'badge-ok' }}">
+        {{ 'MOCK GENERATOR (no API key)' if mock else 'LLM: ' + model }}
+      </span>
+      <span id="pause-badge" class="badge" hidden>⏸ PAUSED</span>
+      <span id="queue-badge" class="badge badge-dim"></span>
+      <a href="/" target="_blank" class="badge badge-link">Open feed ↗</a>
+    </div>
+  </header>
+
+  <div class="control-columns">
+    <section class="control-col">
+      <div class="card">
+        <h2>New development</h2>
+        <form id="event-form">
+          <label>Title <input name="title" required placeholder="e.g. Meridian CEO resigns"></label>
+          <label>Description <textarea name="description" rows="3" placeholder="What has happened, as the public/press would learn it"></textarea></label>
+          <label>Private context <span class="hint">(facilitator-only; guides the LLM, never quoted verbatim)</span>
+            <textarea name="private_context" rows="2"></textarea></label>
+          <div class="form-row">
+            <label>Status
+              <select name="status">
+                <option value="public">Public</option>
+                <option value="leaked">Leaked</option>
+                <option value="rumoured">Rumoured</option>
+                <option value="confidential">Confidential</option>
+              </select>
+            </label>
+            <label>Intensity <input name="intensity" type="number" min="1" max="10" value="5"></label>
+            <label># Posts <input name="count" type="number" min="1" max="50" value="12"></label>
+          </div>
+          <button type="submit" class="btn btn-primary" id="generate-btn">Generate posts</button>
+          <span id="generate-status" class="status-msg"></span>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Manual post</h2>
+        <form id="manual-form">
+          <div class="form-row">
+            <label>Account
+              <select name="username">
+                {% for a in accounts %}<option value="{{ a.username }}">@{{ a.username }} — {{ a.display_name }}</option>{% endfor %}
+              </select>
+            </label>
+          </div>
+          <label>Text <textarea name="text" rows="3" required></textarea></label>
+          <button type="submit" class="btn">Post now</button>
+          <span id="manual-status" class="status-msg"></span>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Trending topics</h2>
+        <div id="trending-editor"></div>
+        <button class="btn" id="add-trend-btn">+ Add topic</button>
+        <button class="btn" id="save-trends-btn">Save trending</button>
+        <span id="trend-status" class="status-msg"></span>
+      </div>
+
+      <div class="card">
+        <h2>Scenario summary</h2>
+        <p id="scenario-summary" class="scenario-summary"></p>
+      </div>
+    </section>
+
+    <section class="control-col">
+      <div class="card">
+        <div class="card-title-row">
+          <h2>Drafts &amp; queue <span id="draft-count" class="count-chip"></span></h2>
+          <div class="btn-row">
+            <button class="btn btn-danger" id="clear-drafts-btn">Clear all</button>
+          </div>
+        </div>
+        <div class="publish-bar">
+          <label>Publish window
+            <select id="publish-window">
+              <option value="0">Now (all at once)</option>
+              <option value="60" selected>Gradually over 1 min</option>
+              <option value="300">Gradually over 5 min</option>
+              <option value="600">Gradually over 10 min</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" id="publish-btn">Publish</button>
+          <button class="btn" id="pause-btn">⏸ Pause</button>
+          <button class="btn" id="resume-btn">▶ Resume</button>
+          <span id="publish-status" class="status-msg"></span>
+        </div>
+        <div id="drafts"></div>
+      </div>
+
+      <div class="card">
+        <h2>Recently published</h2>
+        <div id="published"></div>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/control.js') }}"></script>{% endblock %}
