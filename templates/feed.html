@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Home / Signal{% endblock %}
+{% block bodyclass %}feed-page{% endblock %}
+{% block content %}
+<div class="sim-badge" title="This feed is part of a tabletop exercise. All accounts, people and events are fictional.">
+  <span class="sim-dot"></span> LIVE SIMULATION — FICTIONAL CONTENT
+</div>
+
+<div class="layout">
+  <nav class="left-col">
+    <div class="logo" aria-label="Signal">
+      <svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="7" fill="#1d9bf0"/><path d="M9 22 L16 8 L23 22 L16 17 Z" fill="white"/></svg>
+      <span class="logo-word">Signal</span>
+    </div>
+    <div class="nav-items">
+      <a class="nav-item active"><span class="nav-icon">&#8962;</span><span class="nav-label">Home</span></a>
+      <a class="nav-item"><span class="nav-icon">&#128269;</span><span class="nav-label">Explore</span></a>
+      <a class="nav-item"><span class="nav-icon">&#128276;</span><span class="nav-label">Notifications</span></a>
+      <a class="nav-item"><span class="nav-icon">&#9993;</span><span class="nav-label">Messages</span></a>
+      <a class="nav-item"><span class="nav-icon">&#128278;</span><span class="nav-label">Bookmarks</span></a>
+      <a class="nav-item"><span class="nav-icon">&#128100;</span><span class="nav-label">Profile</span></a>
+    </div>
+    <div class="presentation-hint">Press <kbd>F</kbd> for presentation mode<br><kbd>Space</kbd> pauses auto-scroll</div>
+  </nav>
+
+  <main class="center-col">
+    <header class="feed-header">
+      <h1>Home</h1>
+      <div class="feed-tabs"><span class="tab active">For you</span><span class="tab">Following</span></div>
+    </header>
+    <button id="new-posts-pill" class="new-posts-pill" hidden></button>
+    <div id="feed" class="feed" aria-live="polite"></div>
+    <div id="feed-loading" class="feed-loading">Loading feed…</div>
+  </main>
+
+  <aside class="right-col">
+    <div class="search-box"><span>&#128269;</span> Search Signal</div>
+    <section class="panel" id="trends-panel">
+      <h2>Trends for you</h2>
+      <div id="trends"></div>
+    </section>
+    <section class="panel connection-panel">
+      <div id="conn-status" class="conn-status conn-live">● live</div>
+    </section>
+  </aside>
+</div>
+
+<div id="autoscroll-banner" class="autoscroll-banner" hidden>New posts — jumping to top…</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/feed.js') }}"></script>{% endblock %}
